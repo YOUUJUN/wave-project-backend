@@ -199,7 +199,8 @@ function convertToWav(inputFilePath) {
 }
 
 //音频文件转成wav格式流
-function convertAudioToBuffer(filePath) {
+function convertAudioToBuffer(filePath, sampleRate) {
+    const defaultSampleRate = "44100";
     return new Promise((resolve, reject) => {
         // 使用 child_process 来执行 ffmpeg 命令
         const ffmpegProcess = spawn(ffmpegFilePath, [
@@ -210,7 +211,7 @@ function convertAudioToBuffer(filePath) {
             "-acodec",
             "pcm_s16le", // 设置音频编解码器
             "-ar",
-            "44100", // 设置采样率
+            sampleRate || defaultSampleRate, // 设置采样率
             "-ac",
             "2", // 设置通道数
             "pipe:1", // 将输出数据通过管道传递到 stdout
